@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Mobile Homes - Your Dream Home Awaits</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #fbbf24;
+            --accent: #059669;
+            --danger: #dc2626;
+            --light: #f3f4f6;
+            --dark: #1f2937;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .float { animation: float 3s ease-in-out infinite; }
+        .fade-in { animation: fadeIn 0.6s ease-out; }
+
+        .admin-lock {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 998;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .admin-lock:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+        }
+
+        .admin-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+        }
+
+        .admin-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-modal, .login-modal {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .login-modal {
+            max-width: 400px;
+        }
+
+        .admin-modal h2 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 15px;
+        }
+
+        .login-modal h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e3a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #991b1b;
+        }
+
+        .btn-success {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #047857;
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .close-btn:hover {
+            color: var(--danger);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f172a 100%);
+            color: white;
+            padding: 80px 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 500px;
+            height: 500px;
+            background: rgba(251, 191, 36, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #dbeafe;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero .btn {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .stats {
+            background: white;
+            padding: 60px 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            color: var(--dark);
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .features {
+            background: var(--light);
+            padding: 60px 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 50px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .listings {
+            padding: 60px 2rem;
+            background: white;
+        }
+
+        .filter-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .filter-section input, .filter-section select {
+            padding: 10px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .listing-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .listing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .listing-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .listing-info {
+            padding: 20px;
+        }
+
+        .listing-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .listing-price {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .listing-details {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        .listing-detail {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .listing-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .listing-buttons .btn {
+            flex: 1;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        .testimonials {
+            background: var(--light);
+            padding: 60px 2rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .stars {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-text {
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .ai-chat-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 110px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), #10b981);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 998;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .ai-chat-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-box {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 998;
+        }
+
+        .chat-box.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--accent), #10b981);
+            color: white;
+            padding: 20px;
+            border-radius: 12px 12px 0 0;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            padding: 10px 15px;
+            border-radius: 8px;
+            max-width: 85%;
+            word-wrap: break-word;
+        }
+
+        .message.user {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+        }
+
+        .message.bot {
+            background: var(--light);
+            color: var(--dark);
+            align-self: flex-start;
+        }
+
+        .chat-input {
+            padding: 15px;
+            border-top: 2px solid #e5e7eb;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .contact {
+            padding: 60px 2rem;
+            background: white;
+        }
+
+        .contact-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            padding: 30px;
+            background: var(--light);
+            border-radius: 12px;
+        }
+
+        .contact-item {
+            margin-bottom: 30px;
+        }
+
+        .contact-item h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .contact-item p {
+            color: var(--dark);
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            padding: 15px 25px;
+            background: var(--light);
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover {
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .payment-method.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-box {
+                width: 90%;
+                right: 5%;
+                left: 5%;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
+
+        .admin-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        .admin-section h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .listings-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .listing-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div id="loginModal" class="admin-overlay">
+        <div class="login-modal">
+            <h2>🔐 Admin Access</h2>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="adminPassword" placeholder="Enter password">
+            </div>
+            <button class="btn btn-primary" onclick="checkPassword()" style="width: 100%; margin-top: 20px;">Login</button>
+        </div>
+    </div>
+
+    <div id="adminModal" class="admin-overlay">
+        <div class="admin-modal">
+            <span class="close-btn" onclick="closeAdmin()">&times;</span>
+            <h2>⚙️ Admin Dashboard</h2>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('listings-tab')">📋 Listings</button>
+                <button class="tab" onclick="switchTab('testimonials-tab')">⭐ Testimonials</button>
+                <button class="tab" onclick="switchTab('settings-tab')">⚡ Settings</button>
+            </div>
+
+            <div id="listings-tab" class="tab-content active">
+                <div class="admin-section">
+                    <h3>Add New Listing</h3>
+                    <div class="form-group">
+                        <label>Property Name:</label>
+                        <input type="text" id="listingName" placeholder="e.g. Luxury 4BR Mobile Home">
+                    </div>
+                    <div class="form-group">
+                        <label>Price:</label>
+                        <input type="number" id="listingPrice" placeholder="e.g. 45000">
+                    </div>
+                    <div class="form-group">
+                        <label>Size (sqft):</label>
+                        <input type="text" id="listingSize" placeholder="e.g. 1200 sqft">
+                    </div>
+                    <div class="form-group">
+                        <label>Bedrooms:</label>
+                        <input type="number" id="listingBeds" placeholder="e.g. 3">
+                    </div>
+                    <div class="form-group">
+                        <label>Bathrooms:</label>
+                        <input type="number" id="listingBaths" placeholder="e.g. 2">
+                    </div>
+                    <div class="form-group">
+                        <label>Location:</label>
+                        <input type="text" id="listingLocation" placeholder="e.g. California">
+                    </div>
+                    <div class="form-group">
+                        <label>Features (comma-separated):</label>
+                        <textarea id="listingFeatures" placeholder="e.g. New flooring, Updated kitchen, AC"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Emoji/Image:</label>
+                        <input type="text" id="listingEmoji" placeholder="e.g. 🏡 🏠 🏘️" maxlength="2">
+                    </div>
+                    <button class="btn btn-success" onclick="addListing()">+ Add Listing</button>
+                </div>
+
+                <div class="admin-section">
+                    <h3>Current Listings</h3>
+                    <div class="listings-list" id="listingsList"></div>
+                </div>
+            </div>
+
+            <div id="testimonials-tab" class="tab-content">
+                <div class="admin-section">
+                    <h3>Add Testimonial</h3>
+                    <div class="form-group">
+                        <label>Customer Name:</label>
+                        <input type="text" id="testimonialName" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Rating (1-5):</label>
+                        <select id="testimonialRating">
+                            <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+                            <option value="4">⭐⭐⭐⭐ 4 Stars</option>
+                            <option value="3">⭐⭐⭐ 3 Stars</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Testimonial:</label>
+                        <textarea id="testimonialText" placeholder="Share what the customer said..."></textarea>
+                    </div>
+                    <button class="btn btn-success" onclick="addTestimonial()">+ Add Testimonial</button>
+                </div>
+
+                <div class="admin-section">
+                    <h3>Current Testimonials</h3>
+                    <div id="testimonialsList"></div>
+                </div>
+            </div>
+
+            <div id="settings-tab" class="tab-content">
+                <div class="admin-section">
+                    <h3>Business Information</h3>
+                    <div class="form-group">
+                        <label>Business Name:</label>
+                        <input type="text" id="businessName" value="Premium Mobile Homes">
+                    </div>
+                    <div class="form-group">
+                        <label>WhatsApp:</label>
+                        <input type="text" id="whatsapp" value="+1 (315) 403-0998">
+                    </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="email" value="mobilehomesrealtor@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Reservation Fee ($):</label>
+                        <input type="number" id="reservationFee" value="500">
+                    </div>
+                    <button class="btn btn-success" onclick="saveSettings()">✓ Save Settings</button>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <button class="btn btn-secondary" onclick="closeAdmin()" style="width: 100%;">Close Admin Panel</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">🏡 Premium Mobile Homes</div>
+            <nav>
+                <a href="#listings">Listings</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="float">Your Dream Mobile Home Awaits ✨</h1>
+            <p>Find affordable, quality mobile homes with flexible payment plans</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('listings').scrollIntoView()">Browse Listings</button>
+                <button class="btn btn-outline" onclick="document.getElementById('contact').scrollIntoView()">Reserve Now ($500)</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-item">
+            <div class="stat-number" id="statListings">15+</div>
+            <div class="stat-label">Properties Available</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">1000+</div>
+            <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">$32k-$95k</div>
+            <div class="stat-label">Price Range</div>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2 class="section-title">Why Choose Us?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Flexible Payments</h3>
+                <p>Payment plans tailored to your budget. BTC, PayPal, and more!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏘️</div>
+                <h3>Quality Homes</h3>
+                <p>Recently updated mobile homes ready to move in</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Assistant</h3>
+                <p>24/7 AI support to answer your questions instantly</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast Process</h3>
+                <p>From viewing to moving in within 1-2 weeks</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3>Multiple Locations</h3>
+                <p>Homes available across multiple states</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Transparent Pricing</h3>
+                <p>No hidden fees. Everything upfront and clear</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="listings" id="listings">
+        <h2 class="section-title">Available Properties</h2>
+        <div class="filter-section">
+            <input type="text" id="searchFilter" placeholder="Search by name..." onkeyup="filterListings()">
+            <select id="priceFilter" onchange="filterListings()">
+                <option value="">All Prices</option>
+                <option value="budget">Budget ($32k-$50k)</option>
+                <option value="mid">Mid-Range ($50k-$75k)</option>
+                <option value="luxury">Luxury ($75k+)</option>
+            </select>
+        </div>
+        <div class="listings-grid" id="listingsGrid"></div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="testimonials-grid" id="testimonialsGrid"></div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="section-title">Reserve Your Home Today</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>📞 Get In Touch</h3>
+                <div class="contact-item">
+                    <h4>WhatsApp</h4>
+                    <p><a href="https://wa.me/13154030998" style="color: var(--primary); text-decoration: none;">+1 (315) 403-0998</a></p>
+                </div>
+                <div class="contact-item">
+                    <h4>Email</h4>
+                    <p><a href="mailto:mobilehomesrealtor@gmail.com" style="color: var(--primary); text-decoration: none;">mobilehomesrealtor@gmail.com</a></p>
+                </div>
+                <div class="contact-item">
+                    <h4>💳 Payment Methods</h4>
+                    <div class="payment-methods">
+                        <div class="payment-method">💳 Credit Card</div>
+                        <div class="payment-method">₿ Bitcoin</div>
+                        <div class="payment-method">🅿️ PayPal</div>
+                        <div class="payment-method">💸 Bank Transfer</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <h4>📋 Reservation Fee</h4>
+                    <p style="font-size: 1.3rem; color: var(--secondary);">$500</p>
+                    <p style="font-size: 0.9rem; color: #6b7280;">Hold your home for 7 days</p>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="submitReservation(event)">
+                <h3>Inquiry & Reservation Form</h3>
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone *</label>
+                    <input type="tel" required placeholder="+1 (555) 000-0000">
+                </div>
+                <div class="form-group">
+                    <label>Interested Property</label>
+                    <select id="propertySelect">
+                        <option value="">Select a property...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea placeholder="Tell us about your interest..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" required> I agree to reserve for $500 (valid 7 days)
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Reserve Now - $500</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Premium Mobile Homes. All rights reserved.</p>
+        <p>Making homeownership affordable and accessible. 🏡</p>
+    </footer>
+
+    <button class="ai-chat-btn" onclick="toggleChat()">💬</button>
+
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            🤖 AI Assistant
+            <span class="close-btn" onclick="toggleChat()" style="color: white;">&times;</span>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Ask me anything..." onkeypress="handleChatInput(event)">
+            <button class="btn btn-primary" onclick="sendChatMessage()" style="padding: 10px 15px;">Send</button>
+        </div>
+    </div>
+
+    <button class="admin-lock" onclick="openAdmin()">🔐</button>
+
+    <script>
+        let listings = [
+            { id: 1, name: 'Sunny Valley Home', price: 45000, size: '1200 sqft', beds: 2, baths: 1, location: 'California', features: ['New flooring', 'Updated kitchen', 'AC'], emoji: '🏡' },
+            { id: 2, name: 'Modern Living', price: 62000, size: '1600 sqft', beds: 3, baths: 2, location: 'Arizona', features: ['New roof', 'Stainless appliances', 'Deck'], emoji: '🏘️' },
+            { id: 3, name: 'Cozy Retreat', price: 38000, size: '900 sqft', beds: 1, baths: 1, location: 'Texas', features: ['Recently renovated', 'Energy efficient'], emoji: '🏠' },
+            { id: 4, name: 'Family Estate', price: 75000, size: '2000 sqft', beds: 4, baths: 2, location: 'Florida', features: ['Large deck', 'Master suite', 'Storage shed'], emoji: '🏡' },
+        ];
+
+        let testimonials = [
+            { name: 'Sarah Johnson', rating: 5, text: 'Fantastic experience! Found my dream home in just 2 weeks. Highly recommended!' },
+            { name: 'Mike Davis', rating: 5, text: 'Flexible payment options and great customer service. Best decision ever!' },
+            { name: 'Emily Wilson', rating: 5, text: 'Professional team, beautiful homes, affordable prices. 5 stars!' },
+        ];
+
+        let businessData = {
+            name: 'Premium Mobile Homes',
+            whatsapp: '+1 (315) 403-0998',
+            email: 'mobilehomesrealtor@gmail.com',
+            reservationFee: 500
+        };
+
+        function loadData() {
+            const saved = localStorage.getItem('mobileHomesData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                listings = data.listings || listings;
+                testimonials = data.testimonials || testimonials;
+                businessData = data.businessData || businessData;
+            }
+            render();
+        }
+
+        function saveData() {
+            localStorage.setItem('mobileHomesData', JSON.stringify({ listings, testimonials, businessData }));
+        }
+
+        function render() {
+            renderListings();
+            renderTestimonials();
+            updatePropertySelect();
+        }
+
+        function renderListings() {
+            const grid = document.getElementById('listingsGrid');
+            grid.innerHTML = listings.map(listing => `
+                <div class="listing-card">
+                    <div class="listing-image">${listing.emoji}</div>
+                    <div class="listing-info">
+                        <div class="listing-title">${listing.name}</div>
+                        <div class="listing-price">$${listing.price.toLocaleString()}</div>
+                        <div class="listing-details">
+                            <div class="listing-detail">🛏️ ${listing.beds} BR</div>
+                            <div class="listing-detail">🚿 ${listing.baths} BA</div>
+                            <div class="listing-detail">📐 ${listing.size}</div>
+                        </div>
+                        <div class="listing-details">
+                            <div class="listing-detail">📍 ${listing.location}</div>
+                        </div>
+                        <div class="listing-buttons">
+                            <button class="btn btn-primary" onclick="scrollToContact()">Reserve</button>
+                            <button class="btn btn-secondary" onclick="alert('Features: ' + '${listing.features.join(', ')}')">Details</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTestimonials() {
+            const grid = document.getElementById('testimonialsGrid');
+            grid.innerHTML = testimonials.map((testimonial, index) => `
+                <div class="testimonial-card">
+                    <div class="stars">${'⭐'.repeat(testimonial.rating)}</div>
+                    <div class="testimonial-text">"${testimonial.text}"</div>
+                    <div class="testimonial-author">— ${testimonial.name}</div>
+                </div>
+            `).join('');
+        }
+
+        function updatePropertySelect() {
+            const select = document.getElementById('propertySelect');
+            select.innerHTML = '<option value="">Select a property...</option>' + listings.map(l => 
+                `<option value="${l.name}">${l.name} - $${l.price.toLocaleString()}</option>`
+            ).join('');
+        }
+
+        function openAdmin() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function checkPassword() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === 'mobile.16') {
+                document.getElementById('loginModal').classList.remove('active');
+                document.getElementById('adminModal').classList.add('active');
+                renderAdminPanel();
+            } else {
+                alert('❌ Incorrect password');
+            }
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminModal').classList.remove('active');
+        }
+
+        function renderAdminPanel() {
+            const listingsHtml = listings.map((listing, index) => `
+                <div class="listing-item">
+                    <div>
+                        <strong>${listing.name}</strong> - $${listing.price.toLocaleString()}
+                    </div>
+                    <button class="btn btn-danger" onclick="deleteListing(${index})">Delete</button>
+                </div>
+            `).join('');
+            document.getElementById('listingsList').innerHTML = listingsHtml || '<p>No listings yet</p>';
+
+            const testimonialsHtml = testimonials.map((testimonial, index) => `
+                <div class="listing-item">
+                    <div>
+                        <strong>${testimonial.name}</strong> - ${testimonial.rating}⭐
+                    </div>
+                    <button class="btn btn-danger" onclick="deleteTestimonial(${index})">Delete</button>
+                </div>
+            `).join('');
+            document.getElementById('testimonialsList').innerHTML = testimonialsHtml || '<p>No testimonials yet</p>';
+
+            document.getElementById('businessName').value = businessData.name;
+            document.getElementById('whatsapp').value = businessData.whatsapp;
+            document.getElementById('email').value = businessData.email;
+            document.getElementById('reservationFee').value = businessData.reservationFee;
+        }
+
+        function addListing() {
+            const newListing = {
+                id: listings.length + 1,
+                name: document.getElementById('listingName').value,
+                price: parseInt(document.getElementById('listingPrice').value),
+                size: document.getElementById('listingSize').value,
+                beds: parseInt(document.getElementById('listingBeds').value),
+                baths: parseInt(document.getElementById('listingBaths').value),
+                location: document.getElementById('listingLocation').value,
+                features: document.getElementById('listingFeatures').value.split(',').map(f => f.trim()),
+                emoji: document.getElementById('listingEmoji').value || '🏡'
+            };
+            listings.push(newListing);
+            saveData();
+            render();
+            renderAdminPanel();
+            alert('✓ Listing added!');
+            document.getElementById('listingName').value = '';
+            document.getElementById('listingPrice').value = '';
+        }
+
+        function deleteListing(index) {
+            if (confirm('Delete this listing?')) {
+                listings.splice(index, 1);
+                saveData();
+                render();
+                renderAdminPanel();
+            }
+        }
+
+        function addTestimonial() {
+            const newTestimonial = {
+                name: document.getElementById('testimonialName').value,
+                rating: parseInt(document.getElementById('testimonialRating').value),
+                text: document.getElementById('testimonialText').value
+            };
+            testimonials.push(newTestimonial);
+            saveData();
+            render();
+            renderAdminPanel();
+            alert('✓ Testimonial added!');
+            document.getElementById('testimonialName').value = '';
+            document.getElementById('testimonialText').value = '';
+        }
+
+        function deleteTestimonial(index) {
+            if (confirm('Delete this testimonial?')) {
+                testimonials.splice(index, 1);
+                saveData();
+                render();
+                renderAdminPanel();
+            }
+        }
+
+        function saveSettings() {
+            businessData.name = document.getElementById('businessName').value;
+            businessData.whatsapp = document.getElementById('whatsapp').value;
+            businessData.email = document.getElementById('email').value;
+            businessData.reservationFee = parseInt(document.getElementById('reservationFee').value);
+            saveData();
+            alert('✓ Settings saved!');
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function filterListings() {
+            const search = document.getElementById('searchFilter').value.toLowerCase();
+            const priceFilter = document.getElementById('priceFilter').value;
+
+            const filtered = listings.filter(listing => {
+                const nameMatch = listing.name.toLowerCase().includes(search);
+                let priceMatch = true;
+                if (priceFilter === 'budget') priceMatch = listing.price < 50000;
+                if (priceFilter === 'mid') priceMatch = listing.price >= 50000 && listing.price < 75000;
+                if (priceFilter === 'luxury') priceMatch = listing.price >= 75000;
+                return nameMatch && priceMatch;
+            });
+
+            const grid = document.getElementById('listingsGrid');
+            grid.innerHTML = filtered.map(listing => `
+                <div class="listing-card">
+                    <div class="listing-image">${listing.emoji}</div>
+                    <div class="listing-info">
+                        <div class="listing-title">${listing.name}</div>
+                        <div class="listing-price">$${listing.price.toLocaleString()}</div>
+                        <div class="listing-details">
+                            <div class="listing-detail">🛏️ ${listing.beds} BR</div>
+                            <div class="listing-detail">🚿 ${listing.baths} BA</div>
+                            <div class="listing-detail">📐 ${listing.size}</div>
+                        </div>
+                        <div class="listing-details">
+                            <div class="listing-detail">📍 ${listing.location}</div>
+                        </div>
+                        <div class="listing-buttons">
+                            <button class="btn btn-primary" onclick="scrollToContact()">Reserve</button>
+                            <button class="btn btn-secondary" onclick="alert('Features: ' + '${listing.features.join(', ')}')">Details</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleChat() {
+            document.getElementById('chatBox').classList.toggle('active');
+        }
+
+        const chatResponses = {
+            'price': '💰 Our homes range from $32k to $95k+. Use filters to find your budget!',
+            'payment': '💳 We accept: Credit Cards, Bitcoin, PayPal, Bank Transfer, and flexible payment plans!',
+            'reservation': '✅ Reservation fee is $500, which holds your home for 7 days.',
+            'process': '🏠 Our process: Browse → Contact → View → Offer → Payment Plan → Paperwork (1-2 weeks) → Move in!',
+            'location': '📍 We have homes available in California, Arizona, Texas, Florida, Nevada, and Colorado.',
+            'contact': `📞 WhatsApp: +1 (315) 403-0998\n📧 Email: mobilehomesrealtor@gmail.com`,
+            'ai': '🤖 I\'m here to help! Ask me about prices, payment methods, the process, or anything else!',
+            'hello': '👋 Hello! Welcome to Premium Mobile Homes. How can I help you today?',
+            'help': '❓ I can help with:\n• Prices & availability\n• Payment methods\n• Reservation process\n• Contact information\n• General questions'
+        };
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messagesDiv = document.getElementById('chatMessages');
+            messagesDiv.innerHTML += `<div class="message user">${message}</div>`;
+
+            let response = '🤖 I\'m here to help! Ask me about prices, payment, or anything else!';
+            const lowerMessage = message.toLowerCase();
+            for (const [keyword, answer] of Object.entries(chatResponses)) {
+                if (lowerMessage.includes(keyword)) {
+                    response = answer;
+                    break;
+                }
+            }
+
+            setTimeout(() => {
+                messagesDiv.innerHTML += `<div class="message bot">${response}</div>`;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 500);
+
+            input.value = '';
+        }
+
+        function handleChatInput(event) {
+            if (event.key === 'Enter') sendChatMessage();
+        }
+
+        function submitReservation(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            alert(`✅ Reservation received!\n\n🏡 Thank you for your interest!\n\nWe'll contact you at the email provided within 24 hours.\n\nReservation fee: $${businessData.reservationFee}\nValid for: 7 days`);
+            event.target.reset();
+        }
+
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        loadData();
+    </script>
+</body>
+</html>
